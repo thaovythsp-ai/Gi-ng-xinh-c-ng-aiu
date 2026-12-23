@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Christmas Quest for Cuong Anh</title>
+<meta name="claude:search" content="A pixel-art Christmas quest game for Cuong Anh. Accept Santa's letter, read it and unlock a Christmas Eve dinner. Retro style with snow, a sleigh and music.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#f5c542;--pink:#ff8fc0;--red:#e8384f;--ink:#0b0a3a;--paper:#fbf6e3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:linear-gradient(#05051f,#1b1670 75%,#2b2390);color:#fff;font-family:'Pixelify Sans',monospace;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.s{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));text-align:center}
+.s.on{display:flex}
+h1,h2,.px,button{font-family:'Press Start 2P',monospace;line-height:1.6}
+h1{color:var(--gold);font-size:clamp(24px,7vw,48px);text-shadow:4px 4px 0 #a5481c}
+button{font-size:12px;padding:13px 18px;border:3px solid #fff;background:#2b2390;color:#fff;cursor:pointer;box-shadow:4px 4px 0 #000}
+button.y{background:var(--gold);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#sleigh{position:absolute;top:18%;font-size:clamp(30px,9vw,52px);animation:fly 9s linear infinite;white-space:nowrap}
+@keyframes fly{from{left:-45%}to{left:110%}}
+#mail{font-size:64px;animation:bob 1.4s steps(4) infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+#dlg{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));width:min(92%,640px);min-height:150px;background:var(--ink);border:4px solid #fff;padding:24px 16px 16px;text-align:left}
+#who{position:absolute;top:-16px;left:14px;background:var(--red);border:3px solid #fff;padding:3px 10px;font-size:10px}
+#txt{font-size:12px}
+#btns{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+#over{background:#07060f}
+#letter{justify-content:flex-start;overflow-y:auto}
+.paper{background:var(--paper);color:#2a2140;border:6px double #c99a2e;max-width:560px;padding:24px 20px;text-align:left;font-size:18px;line-height:1.6;margin:auto 0}
+.paper p{margin-top:14px}
+.tree{text-align:center;color:#2f8a4c;white-space:pre;font:14px/1.1 monospace}
+.paper h2{font-size:12px;color:var(--red)}
+.card{border:4px solid var(--gold);background:var(--ink);padding:20px 16px;width:min(100%,460px)}
+.card h2{color:var(--pink);font-size:18px;margin:12px 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;text-align:left;font-size:17px;margin:14px 0}
+dt{color:#9fb4ff}dd{text-align:right}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#sleigh{left:30%}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="s on" id="title">
+<h1>A CHRISTMAS<br>QUEST</h1>
+<p class="px" style="font-size:11px">STARRING<br><span style="color:var(--pink)">CUONG ANH</span></p>
+<button class="y" id="start">▶ PRESS START</button>
+<p>♪ Turn your sound on</p>
+</section>
+
+<section class="s" id="sky">
+<div id="sleigh" aria-hidden="true">🦌🦌🛷🎅</div>
+<div id="mail" aria-hidden="true">💌</div>
+<div id="dlg"><span id="who" class="px">SANTA</span><p id="txt" class="px" aria-live="polite"></p><div id="btns"></div></div>
+</section>
+
+<section class="s" id="over">
+<h1 style="color:var(--red);text-shadow:none">GAME<br>OVER</h1>
+<p class="px" style="font-size:11px">Santa put you on the<br><span style="color:var(--red)">NAUGHTY LIST</span> 😤</p>
+<p class="px" style="font-size:14px;color:var(--gold)">CONTINUE?</p>
+<button class="y" id="retry">🍪 INSERT COOKIE</button>
+</section>
+
+<section class="s" id="letter">
+<div class="paper">
+<div class="tree" aria-hidden="true">★
+*
+*o*
+*o*o*
+*o*o*o*
+||</div>
+<h2>TO MY DEAREST<br>CUONG ANH ♥</h2>
+<p>Merry Christmas, my love. I still can’t believe how lucky I am to call you mine.</p>
+<p>You make the hard days easier and the good days even better. Your smile is my favourite thing, and your laugh is a sound I could listen to forever.</p>
+<p>Thank you for being patient with me, for taking care of me, and for simply being you.</p>
+<p>I’m studying far away in the UK, so I can’t sit across from you this Christmas. But I still want you to have a warm, delicious evening from me.</p>
+<p>So before Christmas Day arrives, I have one more surprise for you…</p>
+<p style="color:var(--red);font-weight:700;text-align:center">I love you so much ♥</p>
+<p style="text-align:center"><button class="y" id="next">OPEN MY GIFT 🎁</button></p>
+</div>
+</section>
+
+<section class="s" id="quest">
+<div class="card">
+<p class="px" style="font-size:10px;color:var(--gold)">★ NEW QUEST UNLOCKED ★</p>
+<h2>CHRISTMAS EVE<br>DINNER</h2>
+<dl><dt>Where</dt><dd>Hutong 🥟</dd><dt>When</dt><dd>Thursday, 24 December</dd><dt>Time</dt><dd>In the evening</dd><dt>Who</dt><dd>Just you ♥</dd><dt>Treat</dt><dd>On me, from the UK</dd><dt>Dress code</dt><dd>Your cutest self</dd></dl>
+<div id="act"><button class="y" id="accept">▶ ACCEPT QUEST</button></div>
+</div>
+<p style="font-size:34px" aria-hidden="true">🦌 🎄 🧑‍🎄 ⛄ 🎁</p>
+</section>
+
+<script>
+const $=i=>document.getElementById(i);
+const show=i=>document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===i));
+let ac,timer;
+function note(f,t,d){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.03,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+function music(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);
+const E=659,G=784,C=523,D=587,F=698;
+const m=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1],[D,1],[E,4],[F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,1],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+const play=()=>{let t=ac.currentTime+.1;m.forEach(([f,l])=>{note(f,t,l*.22);t+=l*.23})};play();timer=setInterval(play,8500)}catch(e){}}
+let typing;
+function say(text,choices){clearInterval(typing);$('btns').innerHTML='';let n=0;
+typing=setInterval(()=>{$('txt').textContent=text.slice(0,++n);if(n>=text.length){clearInterval(typing);
+choices.forEach(([label,fn,cls])=>{const b=document.createElement('button');b.textContent=label;b.className=cls||'';b.onclick=fn;$('btns').appendChild(b)})}},35)}
+function intro(){show('sky');say('Ho ho ho! I have a very special delivery tonight…',[['NEXT ▶',ask,'y']])}
+function ask(){say('Will you accept this letter?',[['♥ YES',yes,'y'],['NO',()=>show('over')]])}
+function yes(){say('YAY! Good choice! Enjoy it, Cuong Anh!',[['READ LETTER 💌',()=>{show('letter');$('letter').scrollTop=0},'y']])}
+$('start').onclick=()=>{music();intro()};
+$('retry').onclick=()=>{show('sky');ask()};
+$('next').onclick=()=>show('quest');
+$('accept').onclick=()=>{$('act').innerHTML='<p class="px" style="font-size:12px;color:var(--gold)">QUEST ACCEPTED!</p><p style="font-size:22px;margin:10px">I love you 💛</p><p>Enjoy your dinner. I’ll be missing you from the UK.</p>'};
+const c=$('c'),x=c.getContext('2d');let flakes=[];
+function size(){c.width=innerWidth/3;c.height=innerHeight/3;flakes=Array.from({length:130},()=>({x:Math.random()*c.width,y:Math.random()*c.height,v:.08+Math.random()*.3}))}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function snow(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';flakes.forEach(f=>{f.y=(f.y+f.v)%c.height;x.fillRect(f.x|0,f.y|0,1,1)});
+for(let i=0;i<c.width;i+=22){const h=10+(i*7%11),y=c.height-h;x.fillStyle='#14103f';x.fillRect(i,y,18,h);x.fillStyle='#dfe6ff';x.fillRect(i-1,y-2,20,2);x.fillStyle='#f5c542';x.fillRect(i+4,y+4,3,3);x.fillStyle='#fff'}
+if(!still)requestAnimationFrame(snow)}
+addEventListener('resize',()=>{size();if(still)snow()});size();snow();
+</script>
+</body></html>
